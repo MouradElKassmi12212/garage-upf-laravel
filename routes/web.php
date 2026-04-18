@@ -1,17 +1,23 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\VehiculeController;
+use App\Http\Controllers\EtudiantController;
 
+// Page d'accueil (optionnel)
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Route pour afficher le formulaire
-Route::get('/vehicules/ajouter', [VehiculeController::class, 'create']);
+// --- ROUTES SMART CAMPUS UPF ---
 
-// Route pour enregistrer les données (Action du formulaire)
-Route::post('/vehicules/enregistrer', [VehiculeController::class, 'store'])->name('vehicule.store');
-Route::get('/vehicules', [VehiculeController::class, 'index']);
-// Cette ligne lie l'URL /vehicules à la fonction index du Controller
-Route::get('/vehicules', [App\Http\Controllers\VehiculeController::class, 'index']);
+// 1. Afficher la liste des étudiants
+Route::get('/etudiants', [EtudiantController::class, 'index'])->name('etudiants.index');
+
+// 2. Afficher le formulaire d'inscription
+Route::get('/etudiants/ajouter', [EtudiantController::class, 'create'])->name('etudiants.create');
+
+// 3. Enregistrer un étudiant dans la base
+Route::post('/etudiants/enregistrer', [EtudiantController::class, 'store'])->name('etudiants.store');
+
+// 4. (Futur) Afficher les notes d'un étudiant
+// Route::get('/etudiants/{id}/notes', [EtudiantController::class, 'showNotes']);
